@@ -7,7 +7,7 @@ Silux is a minimalist frontend framework written in [sibilisp](https://github.co
 
 As a core extension, silux ships a router and a router-plugin that manipulates the browsers history API.
 
-For easier view creation, silux ships a special macro file, containing macros for all sorts of virtual DOM nodes. It's like using JSX but without having to setup anything special in your build chain.
+For easier view creation, silux has a special macro file to include, containing macros for all sorts of virtual DOM nodes. It's like using JSX but without having to setup anything special in your build chain.
 
 > **Note**  
 > Currently, silux is in an rather early development state. It should be _basically_ usable (see the [readme example](../../README.md)) but

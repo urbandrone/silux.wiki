@@ -1,5 +1,5 @@
 Welcome to the silux wiki!
-From here, you will find the documentation, examples and links to interesting ressources.
+Here you will find the documentation, examples and links to interesting ressources.
 
 ### About silux
 
@@ -10,8 +10,9 @@ As a core extension, silux ships a router and a router-plugin that manipulates t
 For easier view creation, silux has a special macro file to include, containing macros for all sorts of virtual DOM nodes. It's like using JSX but without having to setup anything special in your build chain.
 
 > **Note**  
-> Currently, silux is in an rather early development state. It should be _basically_ usable (see the [readme example](https://github.com/urbandrone/silux)) but
-> is untested in most parts. If you would like to try it anyway:  
+> Currently, silux is in a rather early development state. It should be _basically_ usable 
+> (see the [readme example](https://github.com/urbandrone/silux)) but
+> is untested in most parts (namely: the router stuff). If you would like to try it anyway:  
 > ```  
 > $ npm i -D sibilisp
 > $ npm i silux

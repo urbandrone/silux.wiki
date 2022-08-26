@@ -11,7 +11,7 @@ For easier view creation, silux ships a special macro file, containing macros fo
 
 > **Note**  
 > Currently, silux is in an rather early development state. It should be _basically_ usable (see the [readme example](../../README.md)) but
-> is untested in some parts. If you would like to try it anyway:  
+> is untested in most parts. If you would like to try it anyway:  
 > ```  
 > $ npm i -D sibilisp
 > $ npm i silux

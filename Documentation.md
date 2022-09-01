@@ -153,7 +153,7 @@ Example:
 ```
 _Yep, this creates the same structure like the snippet above that uses `(h)`_
 
-You will find a [list of supported elements](#list-of-predefined-macros) at the end of this documentation.
+You will find a [list of supported elements](#element-macros) at the end of this documentation.
 
 ### Connect
 

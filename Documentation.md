@@ -1,5 +1,3 @@
-# Silux documentation
-
 ### Table of contents
 
 * [Basics](#basics)

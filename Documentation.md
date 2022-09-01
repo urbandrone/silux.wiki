@@ -1,3 +1,5 @@
+# Silux documentation
+
 ### Table of contents
 
 * [Basics](#basics)
@@ -14,13 +16,13 @@
 
 ## Basics
 
-Silux implements the Flux architecture with a centralized store that incorporates the dispatcher. This means that signals are dispatched to the store directly through a store's `dispatch` method, invoking a state transition via an `update` function (a reducer: `(state, signal, dispatch) -> state`).
+Silux implements the Flux architecture with a centralized store that incorporates the dispatcher. This means that signals are dispatched to the store directly through a store's `dispatch` method, invoking a state transition via an `update` function (a reducer: `(state, signal, dispatch) -> state`). Whenever the state changes, the store notifies views which have subscribed via it's `subscribe` method about the changed state.
 
 This documentation gives an in depth overview about the way silux is build and intended to be used. Don't worry, you usually don't need to work with all things described directly. The main pattern when using silux is:
 
 * Define a (set of) signal(s)
 * Define a (combination of) update function(s)
-* Define a view function that creates a VDOM tree
+* Define a (set of) view function(s) that create(s) a virtual DOM tree
 
 To setup an application and run it:
 
@@ -56,7 +58,7 @@ All essentials to accomplish the tasks described above are included 🔋🔋🔋
 
 ### Signals
 
-Signals are used to pass information into a store about in which ways state should be transformed. The signal itself does not change the state itself, it's purpose is to _communicate an intent_ to the store. Updating and communicating the state is the task of the store.
+Signals are used to pass information into a store about in which ways state should be transformed. The signal does not change the state itself, it just _communicates an intent_ to the store which then reacts to that intent (or it even might _not_ react). Updating the state and then broadcasting a changed state is the task of the store.
 
 You are free to decide what you use as signals in your application. In a very simple case, you might just use strings that describe what action to perform, for more complex problems you might want to use a more structured solution like `(hash)` structures or tagged sum types via `(defsum)`.
 
@@ -155,7 +157,9 @@ You will find a [list of supported elements](#element-macros) at the end of this
 
 ### Connect
 
-To wire everything up, you use `silux-connect`. It takes a store and a `(hash)` structure with `:el` and a `:view` fields. The `:el` field has to point to an existing `HTMLElement` and the `:view` field has to reference a VDOM creating function.
+To wire everything up, you use `silux-connect`. It takes a store and one to many `(hash :el :view)` fields. The `:el` field has to point to an existing `HTMLElement` and the `:view` field has to reference a virtual DOM creating function.
+
+`silux-connect` allows to connect many views to a single store by passing more than one `(hash :el :view)` structure.
 
 Main functions:  
 `silux-connect`

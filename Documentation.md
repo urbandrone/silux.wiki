@@ -71,20 +71,22 @@ The stores are the main building block in silux, acting as subscribable state (m
 
 Main functions:  
 ```
-silux-store :: ((a, Update, List Plugin) -> Store a Update)
+silux-store :: (a, Update, List Plugin) -> Store a Update
 where
-  Plugin = (Store a Update -> Store' a Update)
-  Update = ((a, Signal, Dispatch) -> a')
-  Dispatch = (Signal -> ())
+  Plugin = Store a Update -> Store' a Update
+  Update = (a, Signal, Dispatch) -> a'
+  Dispatch = Signal -> ()
   Signal = any
+  a = any
 ```
 
 ```
-silux-fold-updates :: ((&rest Update) -> Update)
+silux-fold-updates :: (&rest Update) -> Update
 where
-  Update = ((a, Signal, Dispatch) -> a')
-  Dispatch = (Signal -> ())
+  Update = (a, Signal, Dispatch) -> a'
+  Dispatch = Signal -> ()
   Signal = any
+  a = any
 ```
 
 Example:  
@@ -118,7 +120,7 @@ View functions in Silux are pure functions that take a store's `StateCollection`
 
 Main functions:  
 ```
-h :: ((Tagname, Props, &rest String|VDOM) -> VDOM)
+h :: (Tagname, Props, &rest String|VDOM) -> VDOM
 where
   Tagname = String
   Props = Snabbdom Properties
@@ -157,12 +159,21 @@ You will find a [list of supported elements](#element-macros) at the end of this
 
 ### Connect
 
-To wire everything up, you use `silux-connect`. It takes a store and one to many `(hash :el :view)` fields. The `:el` field has to point to an existing `HTMLElement` and the `:view` field has to reference a virtual DOM creating function.
-
-`silux-connect` allows to connect many views to a single store by passing more than one `(hash :el :view)` structure.
+To wire everything up, use `silux-connect`. It takes a store and one to many `(hash :el :view)` structures. The `:el` field has to point to an existing `HTMLElement` and the `:view` field has to reference a virtual DOM creating function (read: a `view` function). `silux-connect` then wires everything up so that state changes get propagated to all connected views.
 
 Main functions:  
-`silux-connect`
+```
+silux-connect :: (Store a Update, &rest ViewPairing) ->
+                 (&optional Signal) ->
+                 nil
+where
+  ViewPairing = (hash :el HTMLElement :view ViewFunction)
+  ViewFunction = ((hash :state any), Dispatch) -> VDOM
+  Update = ((a, Signal, Dispatch) -> a')
+  Dispatch = (Signal -> ())
+  Signal = any
+  a = any
+```
 
 Example:
 ```lisp
@@ -175,21 +186,29 @@ Example:
 
 ### Effects
 
-For certain tasks you might want to run a side effect on certain incoming signals and later dispatch follow-up signals when data that was earlier missing is available. But you also want to have a more concise `update` function by _not_ calling the `dispatch` function inside of it. One example for that scenario is an XMLHttpRequest to a server. Another one is logging.  
-Whatever it may be, silux has you covered by utilizing the `with-effects` function when returning a new state. `with-effects` allows you to run various side effects after the DOM tree has been updated.
+For certain tasks you might want to run a side effect on certain incoming signals and later dispatch follow-up signals when data that was earlier missing is available. One example for that scenario is an XMLHttpRequest to a server. However, you also want to have a more concise `update` function by _not_ calling the `dispatch` function inside of it.
+
+Silux has you covered: By utilizing the `with-effects` function when returning a new state, you are free to run various side effects after the DOM tree has been updated. This includes things like the above mentioned HTTP communication, but also stuff like logging or persisting information in - for example - the `LocalStorage`.
 
 Main functions:  
-`with-effects`
+```
+with-effects :: (a, EffectFactory) -> EffectfulStoreState
+where
+  EffectFactory = (&optional Config) -> ((Dispatch, a) -> any)
+  Dispatch = Signal -> ()
+  Config = any
+  a = any
+```
 
 Example:
 ```lisp
+;; a simple effect function that logs
+;; the next state to the console. however,
+;; notice the existance of dispatch, which
+;; allows to dispatch actions into the store.
+;; note that you should not modify the state in an
+;; effect (doing so leads to unspecified behaviour)
 (defun log-fx (topic)
-  ;; a simple effect function that logs
-  ;; the next state to the console. however,
-  ;; notice the existance of dispatch, which
-  ;; allows to dispatch actions into the store.
-  ;; you should not modify the state in an
-  ;; effect (doing so leads to unspecified behaviour)
   (#(dispatch state)
     (.log console topic state)))
 
@@ -202,7 +221,7 @@ Example:
 
 ### Router
 
-> ⚠️ _The router functions are experimental and the API is in flux_
+> ⚠️ _The router functions are highly experimental and the API is in flux_
 
 Main functions:  
 `silux-router`, `silux-router-plugin`,   

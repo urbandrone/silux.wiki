@@ -202,7 +202,7 @@ Example:
 
 ### Router
 
-> ⚠️ _The router functions are highly experimental and the API is in flux_
+> ⚠️ _The router functions are experimental and the API is in flux_
 
 Main functions:  
 `silux-router`, `silux-router-plugin`,   

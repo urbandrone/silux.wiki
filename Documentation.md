@@ -238,85 +238,86 @@ Example:
 
 This table lists all macros for element creation inside `silux/macros`.
 
-| Element | Macro |
-| ------- | ----- |
-| `<main>` | `($main)` |
-| `<section>` | `($section)` |
-| `<aside>` | `($aside)` |
-| `<article>` | `($article)` |
-| `<header>` | `($header)` |
-| `<footer>` | `($footer)` |
-| `<nav>` | `($nav)` |
-| `<menu>` | `($menu)` |
-| `<ul>` | `($ul)` |
-| `<ol>` | `($ol)` |
-| `<li>` | `($li)` |
-| `<div>` | `($div)` |
-| `<table>` | `($table)` |
-| `<thead>` | `($thead)` |
-| `<tbody>` | `($tbody)` |
-| `<tr>` | `($tr)` |
-| `<th>` | `($th)` |
-| `<td>` | `($td)` |
-| `<h1>` | `($h1)` |
-| `<h2>` | `($h2)` |
-| `<h3>` | `($h3)` |
-| `<h4>` | `($h4)` |
-| `<h5>` | `($h5)` |
-| `<h6>` | `($h6)` |
-| `<p>` | `($p)` |
-| `<span>` | `($span)` |
-| `<strong>` | `($strong)` |
-| `<em>` | `($em)` |
-| `<sup>` | `($sup)` |
-| `<sub>` | `($sub)` |
-| `<br>` | `($br)` |
-| `<hr>` | `($hr)` |
-| `<form>` | `($form)` |
-| `<button>` | `($button)` |
-| `<label>` | `($label)` |
-| `<input>` | `($input)` |
-| `<output>` | `($output)` |
-| `<select>` | `($select)` |
-| `<textarea>` | `($textarea)` |
-| `<fieldset>` | `($fieldset)` |
-| `<legend>` | `($legend)` |
-| `<img>` | `($img)` |
-| `<picture>` | `($picture)` |
-| `<figure>` | `($figure)` |
-| `<figcaption>` | `($figcaption)` |
-| `<canvas>` | `($canvas)` |
-| `<video>` | `($video)` |
-| `<audio>` | `($audio)` |
-| `<source>` | `($source)` |
-| `<track>` | - planned - |
-| `<address>` | - planned - |
-| `<blockquote>` | - planned - |
-| `<dl>` | - planned - |
-| `<dt>` | - planned - |
-| `<dd>` | - planned - |
-| `<dfn>` | - planned - |
-| `<pre>` | - planned - |
-| `<code>` | - planned - |
-| `<abbr>` | - planned - |
-| `<bdi>` | - planned - |
-| `<bdo>` | - planned - |
-| `<cite>` | - planned - |
-| `<data>` | - planned - |
-| `<rp>` | - planned - |
-| `<rt>` | - planned - |
-| `<kbd>` | - planned - |
-| `<mark>` | - planned - |
-| `<ruby>` | - planned - |
-| `<small>` | - planned - |
-| `<b>` | - planned - |
-| `<i>` | - planned - |
-| `<s>` | - planned - |
-| `<u>` | - planned - |
-| `<q>` | - planned - |
-| `<samp>` | - planned - |
-| `<time>` | - planned - |
-| `<var>` | - planned - |
-| `<wbr>` | - planned - |
-| `<map>` | - 🚫 - |
-| `<area>` | - 🚫 - |
+| Element | Macro | Signature |
+| ------- | ----- | --------- |
+| `<main>` | ✅ | `($main (&rest :prop value) &rest children)` |
+| `<section>` | ✅ | `($section (&rest :prop value) &rest children)` |
+| `<aside>` | ✅ | `($aside (&rest :prop value) &rest children)` |
+| `<article>` | ✅ | `($article (&rest :prop value) &rest children)` |
+| `<header>` | ✅ | `($header (&rest :prop value) &rest children)` |
+| `<footer>` | ✅ | `($footer (&rest :prop value) &rest children)` |
+| `<nav>` | ✅ | `($nav (&rest :prop value) &rest children)` |
+| `<menu>` | ✅ | `($menu (&rest :prop value) &rest children)` |
+| `<ul>` | ✅ | `($ul (&rest :prop value) &rest children)` |
+| `<ol>` | ✅ | `($ol (&rest :prop value) &rest children)` |
+| `<li>` | ✅ | `($li (&rest :prop value) &rest children)` |
+| `<div>` | ✅ | `($div (&rest :prop value) &rest children)` |
+| `<table>` | ✅ | `($table (&rest :prop value) &rest children)` |
+| `<thead>` | ✅ | `($thead (&rest :prop value) &rest children)` |
+| `<tbody>` | ✅ | `($tbody (&rest :prop value) &rest children)` |
+| `<tr>` | ✅ | `($tr (&rest :prop value) &rest children)` |
+| `<th>` | ✅ | `($th (&rest :prop value) &rest children)` |
+| `<td>` | ✅ | `($td (&rest :prop value) &rest children)` |
+| `<h1>` | ✅ | `($h1 (&rest :prop value) &rest children)` |
+| `<h2>` | ✅ | `($h2 (&rest :prop value) &rest children)` |
+| `<h3>` | ✅ | `($h3 (&rest :prop value) &rest children)` |
+| `<h4>` | ✅ | `($h4 (&rest :prop value) &rest children)` |
+| `<h5>` | ✅ | `($h5 (&rest :prop value) &rest children)` |
+| `<h6>` | ✅ | `($h6 (&rest :prop value) &rest children)` |
+| `<p>` | ✅ | `($p (&rest :prop value) &rest children)` |
+| `<span>` | ✅ | `($span (&rest :prop value) &rest children)` |
+| `<strong>` | ✅ | `($strong &rest children)` |
+| `<em>` | ✅ | `($em &rest children)` |
+| `<sup>` | ✅ | `($sup &rest children)` |
+| `<sub>` | ✅ | `($sub &rest children)` |
+| `<br>` | ✅ | `($br)` |
+| `<hr>` | ✅ | `($h1 (&rest :prop value))` |
+| `<form>` | ✅ | `($form (&rest :prop value) &rest children)` |
+| `<button>` | ✅ | `($button (&rest :prop value) &rest children)` |
+| `<label>` | ✅ | `($label (&rest :prop value) &rest children)` |
+| `<input>` | ✅ | `($input (&rest :prop value))` |
+| `<output>` | ✅ | `($output (&rest :prop value) &rest children)` |
+| `<select>` | ✅ | `($select (&rest :prop value) &rest children)` |
+| `<option>` | ✅ | `($option (&rest :prop value) &rest children)` |
+| `<textarea>` | ✅ | `($textarea (&rest :prop value) &rest children)` |
+| `<fieldset>` | ✅ | `($fieldset (&rest :prop value) &rest children)` |
+| `<legend>` | ✅ | `($legend (&rest :prop value) &rest children)` |
+| `<img>` | ✅ | `($img (&rest :prop value))` |
+| `<picture>` | ✅ | `($picture (&rest :prop value) &rest children)` |
+| `<figure>` | ✅ | `($figure (&rest :prop value) &rest children)` |
+| `<figcaption>` | ✅ | `($figcaption (&rest :prop value) &rest children)` |
+| `<canvas>` | ✅ | `($canvas (&rest :prop value) &rest children)` |
+| `<video>` | ✅ | `($video (&rest :prop value) &rest children)` |
+| `<audio>` | ✅ | `($audio (&rest :prop value) &rest children)` |
+| `<source>` | ✅ | `($source (&rest :prop value) &rest children)` |
+| `<track>` | ✅ | `($track (&rest :prop value) &rest children)` |
+| `<address>` | ✅ | `($address (&rest :prop value) &rest children)` |
+| `<blockquote>` | ✅ | `($blockquote (&rest :prop value) &rest children)` |
+| `<dl>` | ✅ | `($dl (&rest :prop value) &rest children)` |
+| `<dt>` | ✅ | `($dt (&rest :prop value) &rest children)` |
+| `<dd>` | ✅ | `($dd (&rest :prop value) &rest children)` |
+| `<dfn>` | ✅ | `($dfn (&rest :prop value) &rest children)` |
+| `<pre>` | ✅ | `($pre (&rest :prop value) &rest children)` |
+| `<code>` | ✅ | `($code (&rest :prop value) &rest children)` |
+| `<abbr>` | ✅ | `($abbr (&rest :prop value) &rest children)` |
+| `<bdi>` | ✅ | `($bdi (&rest :prop value) &rest children)` |
+| `<bdo>` | ✅ | `($bdo (&rest :prop value) &rest children)` |
+| `<cite>` | ✅ | `($cite (&rest :prop value) &rest children)` |
+| `<data>` | ✅ | `($data (&rest :prop value) &rest children)` |
+| `<rp>` | ✅ | `($rp &rest children)` |
+| `<rt>` | ✅ | `($rt &rest children)` |
+| `<kbd>` | ✅ | `($kbd &rest children)` |
+| `<mark>` | ✅ | `($mark &rest children)` |
+| `<ruby>` | ✅ | `($ruby &rest children)` |
+| `<small>` | ✅ | `($small &rest children)` |
+| `<b>` | ✅ | `($b (&rest :prop value) &rest children)` |
+| `<i>` | ✅ | `($i (&rest :prop value) &rest children)` |
+| `<s>` | ✅ | `($s (&rest :prop value) &rest children)` |
+| `<u>` | ✅ | `($u (&rest :prop value) &rest children)` |
+| `<q>` | ✅ | `($q (&rest :prop value) &rest children)` |
+| `<samp>` | ✅ | `($samp &rest children)` |
+| `<time>` | ✅ | `($time (&rest :prop value) &rest children)` |
+| `<var>` | ✅ | `($var &rest children)` |
+| `<wbr>` | ✅ | `($wbr)` |
+| `<map>` | 🚫 | use `($h "map" (&rest :prop value) &rest children)` |
+| `<area>` | 🚫 |  use `($h "area" (&rest :prop value) &rest children)` |

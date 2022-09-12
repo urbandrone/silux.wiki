@@ -1,5 +1,3 @@
-# Silux documentation
-
 ### Table of contents
 
 * [Basics](#basics)
@@ -140,9 +138,14 @@ Example:
 ```
 
 > **Macros**  
-> _Silux ships a predefined macro file that includes macro definitions of most HTML elements as well as a general utility macro for elements that are missing. If you are a Sibilisp or Sibilant user, you can include the macro file and get a JSX like experience when writing your view code(s) without having to setup JSX processing in your build chain._ 🤩
+> _Silux ships a predefined `vdom.sibilant` macro file that includes macro definitions of most HTML elements as well as a general utility macro for elements that are missing. If you are a Sibilisp user, you can include the macro file and get a JSX like experience when writing your view code(s) without having to setup JSX processing in your build chain. And since Sibilisp supports the ES2015 module system, you are able to compile your JSX-like code directly into JavaScript that can be executed by a browser._ 🤩
+
+> ⚠️ _Before V0.8.0, the virtual DOM macros where available via `(include "silux/macros")`, which is now **deprecated**.Support for them will be dropped in the future. If you use them, please switch to `(include "silux/vdom")`._
+
 ```lisp
-(include "silux/macros")
+(use "silux" h) ; the vdom macros require the presence of the "h" function
+
+(include "silux/vdom")
 (import-namespace silux)
 
 (defun view ({state} emit)
@@ -221,11 +224,10 @@ Example:
 
 ### Router
 
-> ⚠️ _The router functions are highly experimental and the API is in flux_
+> ⚠️ _The router functions are highly experimental and the API is changing_
 
 Main functions:  
-`silux-router`, `silux-router-plugin`,   
-`go-route`, `resolve-route`
+`silux-router`, `silux-router-plugin`, `go-route`
 
 Example:
 ```lisp
@@ -236,7 +238,7 @@ Example:
 
 ### Element macros
 
-This table lists all macros for element creation inside `silux/macros`.
+This table lists all macros for element creation inside `silux/vdom`.
 
 | Element | Macro | Signature |
 | ------- | ----- | --------- |

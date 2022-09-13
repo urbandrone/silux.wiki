@@ -180,7 +180,17 @@ where
 
 Example:
 ```lisp
-(defvar *run*)
+(defun update (state signal))
+
+(defun view ({state} emit))
+
+(defvar *run*
+        (silux-connect
+          (silux-store (nil) update)
+          (hash :el (.query-selector document "#app")
+                :view view)))
+
+(*run*)
 ```
 
 ------

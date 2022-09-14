@@ -1,6 +1,6 @@
 ### Table of contents
 
-* [Basics](#basics)
+* [Overview](#overview)
 * [Core](#core)
   * [Signals](#signals)
   * [Stores](#stores)
@@ -12,7 +12,9 @@
 
 ------
 
-## Basics
+## Overview
+
+Welcome to the documentation.
 
 Silux implements the Flux architecture with a centralized store that incorporates the dispatcher. This means that signals are dispatched to the store directly through a store's `dispatch` method, invoking a state transition via an `update` function (a reducer: `(state, signal, dispatch) -> state`). Whenever the state changes, the store notifies views which have subscribed via it's `subscribe` method about the changed state.
 
@@ -234,14 +236,96 @@ Example:
 
 ### Router
 
-> ⚠️ _The router functions are highly experimental and the API is changing_
-
 Main functions:  
 `silux-router`, `silux-router-plugin`, `go-route`
 
 Example:
 ```lisp
-;; TBD
+(use "silux"
+  silux-store
+  silux-connect
+  silux-router
+  silux-router-plugin
+  go-route
+  h)
+
+(include "silux/vdom")
+(import-namespace silux)
+
+(deftype signal (new-title))
+
+(defun update (_ sign)
+  (getf sign 'new-title))
+
+
+;;; The view function below serves for both routes and we need
+;;; the **pages constant mapping to keep it generic
+(defconstant **pages (hash :A (hash :url "/b" :title "B")
+                           :B (hash :url "/" :title "A")))
+
+(defun view ({state route} emit)
+  ($div (:id "app" :class "page")
+    ($h1 (:class "h1")
+      (+ "Welcome to page " state "!"))
+    ($p ()
+      (+ "You are on path: " (getf route 'path)))
+    (with-fields (getf **pages state) (url title)
+      ($a (:href url
+           :onclick (#(event)
+                      (.prevent-default event)
+                      (emit
+                        (go-route url (signal title)))))
+        (+ "Go to page " title)))))
+
+(call 
+  (silux-connect
+    (silux-store "A" update (list (silux-router-plugin)))
+    (hash :el (.query-selector document "#app")
+          :view (silux-router (hash :"/" view
+                                    :"/b" view)))))
+```
+> **Macros**  
+> _Like the virtual DOM macros, silux contains a `routing.sibilant` macro file that includes macros that ease working with the routing stuff. See the example below, which re-creates the above one._
+
+```lisp
+(use "silux"
+  silux-store
+  silux-connect
+  silux-router-plugin
+  silux-router ; like the vdom macros, the routing macros need "their" functions
+  go-route     ; in scope (silux-router, go-route, h)
+  h)
+
+(include "silux/vdom")
+(include "silux/routing")
+(import-namespace silux)
+
+(deftype signal (new-title))
+
+(defun update (_ sign)
+  (getf sign 'new-title))
+
+(defconstant **pages (hash :A (hash :url "/b" :title "B")
+                           :B (hash :url "/" :title "A")))
+
+(defun view ({state route} emit)
+  ($div (:id "app" :class "page")
+    ($h1 (:class "h1")
+      (+ "Welcome to page " state "!"))
+    ($p ()
+      (+ "You are on path: " (getf route 'path)))
+    (with-fields (getf **pages state) (url title)
+      ($route-link (:&url                         ; macro $route-link
+                    :emitter emit
+                    :signal (#> (signal title)))
+        (+ "Go to page " title)))))
+
+(call 
+  (silux-connect
+    (silux-store "A" update (list (silux-router-plugin)))
+    (hash :el (.query-selector document "#app")
+          :view ($router :"/" view                        ; macro $router
+                         :"/b" view))))
 ```
 
 ------

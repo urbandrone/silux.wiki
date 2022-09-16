@@ -207,9 +207,9 @@ Silux has you covered: By utilizing the `with-effects` function when returning a
 
 Main functions:  
 ```
-with-effects :: (a, EffectFactory) -> EffectfulStoreState
+with-effects :: (a, &rest EffectFactory) -> EffectfulStoreState
 where
-  EffectFactory = (&optional Config) -> ((Dispatch, a) -> any)
+  EffectFactory = (&optional &rest Config) -> ((Dispatch, a) -> any)
   Dispatch = Signal -> ()
   Config = any
   a = any
@@ -220,8 +220,10 @@ Example:
 ;; a simple effect function that logs
 ;; the next state to the console. however,
 ;; notice the existance of dispatch, which
-;; allows to dispatch actions into the store.
-;; note that you should not modify the state in an
+;; allows to dispatch actions back into the store.
+;; 
+;; note that, although available, you should not 
+;; modify the state reference inside of an
 ;; effect (doing so leads to unspecified behaviour)
 (defun log-fx (topic)
   (#(dispatch state)
@@ -235,6 +237,8 @@ Example:
 ------
 
 ### Router
+
+You need routing in your application? No problem, Silux has a build-in routing system that works with the HTML5 history API as well as. 
 
 Main functions:  
 `silux-router`, `silux-router-plugin`, `go-route`
@@ -274,7 +278,9 @@ Example:
            :onclick (#(event)
                       (.prevent-default event)
                       (emit
-                        (go-route url (signal title)))))
+                        (go-route url (signal title))))
+           :class "my-link"
+           :target "_blank")
         (+ "Go to page " title)))))
 
 (call 
@@ -285,7 +291,7 @@ Example:
                                     :"/b" view)))))
 ```
 > **Macros**  
-> _Like the virtual DOM macros, silux contains a `routing.sibilant` macro file that includes macros that ease working with the routing stuff. See the example below, which re-creates the above one._
+> _Heads up! Silux contains a `routing.sibilant` macro file that includes macros for woring with the routing stuff. To get a first impression, have a look at the example below which re-creates the above one._
 
 ```lisp
 (use "silux"
@@ -293,7 +299,7 @@ Example:
   silux-connect
   silux-router-plugin
   silux-router ; like the vdom macros, the routing macros need "their" functions
-  go-route     ; in scope (silux-router, go-route, h)
+  go-route     ; in scope (meaning: silux-router, go-route & h)
   h)
 
 (include "silux/vdom")
@@ -315,17 +321,19 @@ Example:
     ($p ()
       (+ "You are on path: " (getf route 'path)))
     (with-fields (getf **pages state) (url title)
-      ($route-link (:&url                         ; macro $route-link
-                    :emitter emit
-                    :signal (#> (signal title)))
+      ($route-link (:&url                       ; macro $route-link
+                    :emitter emit               ; optional, omit for normal <a href="">...</a>
+                    :signal (#> (signal title)) ; optional, omit for just chaning the route
+                    :class "my-link"            ; optional
+                    :target "_blank")           ; optional
         (+ "Go to page " title)))))
 
 (call 
   (silux-connect
     (silux-store "A" update (list (silux-router-plugin)))
     (hash :el (.query-selector document "#app")
-          :view ($router :"/" view                        ; macro $router
-                         :"/b" view))))
+          :view ($router "/" view                        ; macro $router
+                         "/b" view))))
 ```
 
 ------
